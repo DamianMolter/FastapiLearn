@@ -1,8 +1,8 @@
 from fastapi.testclient import TestClient
-import main
 from fastapi import status
+from ..main import app
 
-client = TestClient(main.app)
+client = TestClient(app)
 
 def test_return_health_status():
     response = client.get("/healthy")

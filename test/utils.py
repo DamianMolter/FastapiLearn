@@ -1,10 +1,10 @@
-from main import app
+from ..main import app
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
-from database import Base
+from ..database import Base
 from fastapi.testclient import TestClient
-from models import Todos
+from ..models import Todos
 import pytest
 
 SQLALCHEMY_DATABASE_URL = 'sqlite:///./testdb.db'
