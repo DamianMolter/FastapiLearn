@@ -4,8 +4,9 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 from ..database import Base
 from fastapi.testclient import TestClient
-from ..models import Todos
+from ..models import Todos, Users
 import pytest
+import bcrypt
 
 SQLALCHEMY_DATABASE_URL = 'sqlite:///./testdb.db'
 
@@ -45,4 +46,24 @@ def test_todo():
         yield todo
         with engine.connect() as connection:
             connection.execute(text("DELETE FROM todos"))
+            connection.commit()
+
+@pytest.fixture
+def test_user():
+    user = Users(
+        email="damian@molter.pl",
+        username = "damianmolter",
+        first_name = "Damian",
+        last_name = "Molter",
+        hashed_password = bcrypt.hashpw("test123".encode("utf-8"), bcrypt.gensalt()).decode("utf-8"),
+        role = "admin",
+        phone_number = "123456789"
+    )
+
+    with TestingSessionLocal() as db:
+        db.add(user)
+        db.commit()
+        yield user
+        with engine.connect() as connection:
+            connection.execute(text("DELETE FROM users"))
             connection.commit()

@@ -41,7 +41,7 @@ async def change_password(user: user_dependency,
         raise HTTPException(status_code=401, detail='Authentication failed.')
     user_model = db.query(Users).filter(Users.id == user.get("id")).first()
     if not bcrypt.checkpw(user_verification.password.encode("utf-8"), user_model.hashed_password.encode("utf-8")):
-        raise HTTPException(status_code=401, detail='Incorrect password.')
+        raise HTTPException(status_code=401, detail='Password change unsuccessful.')
     new_hashed_password = (bcrypt
                            .hashpw(user_verification.new_password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8"))
     user_model = db.query(Users).filter(Users.id == user.get("id")).first()
@@ -50,7 +50,7 @@ async def change_password(user: user_dependency,
     db.add(user_model)
     db.commit()
 
-@router.put("/phone_number", status_code=status.HTTP_201_CREATED)
+@router.put("/phone_number/{new_phone_number}", status_code=status.HTTP_204_NO_CONTENT)
 async def change_phone_number(user: user_dependency, db: db_dependency, new_phone_number: str):
     if user is None:
         raise HTTPException(status_code=401, detail='Authentication failed.')
