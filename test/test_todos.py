@@ -5,8 +5,6 @@ from .utils import *
 app.dependency_overrides[get_db] = override_get_db
 app.dependency_overrides[get_current_user] = override_current_user
 
-
-
 def test_read_one_authenticated(test_todo):
     response = client.get("/todo/1")
     assert response.status_code == status.HTTP_200_OK
