@@ -8,3 +8,6 @@ def test_authenticate_user(test_user):
         authenticated_user = authenticate_user(test_user.username, "test123", db)
         assert authenticated_user is not None
         assert authenticated_user.username == test_user.username
+
+        non_existent_user = authenticate_user("wrongusername", "test123", db)
+        assert non_existent_user is False
